@@ -207,7 +207,7 @@ copybutton_exclude = ".linenos, .gp-NetEye"
 # separate the prompt and command. See
 # https://github.com/executablebooks/sphinx-copybutton/issues/96.
 copybutton_prompt_text = (
-    r"(?:(?:neteye|sat|cluster(?:-active|-node[^#\s]*)?"
+    r"(?:(?:neteye|master|sat|cluster(?:-active|-node[^#\s]*)?"
     r"|voting-only|elastic-only|influxdb-only)?#|C:\\[^>]*>\s*)\s"
 )
 
