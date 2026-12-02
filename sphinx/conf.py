@@ -198,18 +198,18 @@ copybutton_selector = (
     "div:not(.highlight-none):not(.no-copybutton) > div.highlight > pre"
 )
 
-# Leave out the prompts of neteye-console blocks (see NetEyeConsoleLexer). Then
-# no line matches copybutton_prompt_text, so all remaining lines are copied.
-copybutton_exclude = ".linenos, .gp-NetEye"
+copybutton_exclude = ".linenos"
 
-# Prompts (see source/command-prompts.csv).
+# Prompts (see source/command-prompts.csv): any text without spaces up to the
+# first "#", followed by spaces or tabs (e.g. "#", "cluster#",
+# "cluster-node-N(standby)#"), as in NetEyeConsoleLexer; or "C:\...>".
 # Must not contain capturing groups: the copy button uses groups 1 and 2 to
 # separate the prompt and command. See
 # https://github.com/executablebooks/sphinx-copybutton/issues/96.
-copybutton_prompt_text = (
-    r"(?:(?:neteye|sat|cluster(?:-active|-node[^#\s]*)?"
-    r"|voting-only|elastic-only|influxdb-only)?#|C:\\[^>]*>\s*)\s"
-)
+copybutton_prompt_text = r"(?:[^\s#]*#[ \t]+|C:\\[^>]*>\s+)"
+
+# Also copy the lines that continue a prompted command ending with "\".
+copybutton_line_continuation_character = "\\"
 
 #####
 
@@ -800,7 +800,8 @@ def get_toc_data(app, pagename, templatename, context, doctree):
 class NetEyeConsoleLexer(BashLexer):
     """Bash, with a leading ``<word>#`` prompt (e.g. ``cluster#``) highlighted.
 
-    The prompt is a ``.gp.gp-NetEye`` token, which the copy button leaves out.
+    The prompt is a ``.gp.gp-NetEye`` token. The copy button removes it with
+    ``copybutton_prompt_text``, which matches the same prompts.
     """
 
     name = "NetEye Console"
