@@ -18,6 +18,17 @@ function highlightQueryWords(text, queryWords) {
     return text;
 }
 
+// Pages (relative to the version root) to exclude from search results
+const EXCLUDED_SEARCH_PAGES = [
+    'guidelines.html',
+];
+
+// e.g. /4.43/guidelines.html#section -> true
+function isExcludedPage(href) {
+    const path = (href || '').split(/[?#]/)[0].replace(/^\/\d+\.\d+\//, '').replace(/^\//, '');
+    return EXCLUDED_SEARCH_PAGES.includes(path);
+}
+
 const urlParams = new URLSearchParams(window.location.search);
 const query = urlParams.get('q');
 const queryWords = query.split(" ");
@@ -46,6 +57,7 @@ const url='https://search.neteye.guide/query?neteye_version=' + encodeURICompone
 if (last10Versions.includes(neteye_version)) {
     fetch(url)
         .then(response => response.json())
+        .then(result => Array.isArray(result) ? result.filter(item => !isExcludedPage(item.href)) : result)
         .then(result => {
             if (result.length) {
                 result.forEach((result) => {

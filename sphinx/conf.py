@@ -43,6 +43,8 @@ neteye_major = split_ne_version[0]
 neteye_minor = split_ne_version[1]
 neteye_previous_version = f"{neteye_major}.{int(neteye_minor) - 1}"
 neteye_following_version = f"{neteye_major}.{int(neteye_minor) + 1}"
+### To exclude internal web pages from search results, update the EXCLUDED_SEARCH_PAGES
+###   variable in the search.js file in the theme's static/ folder
 
 # Retrieve feature variable
 feature = os.getenv("FEATURE")
