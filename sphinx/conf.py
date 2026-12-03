@@ -19,6 +19,9 @@ from copy import deepcopy
 from pathlib import Path
 
 from docutils import nodes
+from pygments.lexer import inherit
+from pygments.lexers.shell import BashLexer
+from pygments.token import Generic
 from sphinx.environment.adapters.toctree import TocTree
 
 from sphinx import addnodes
@@ -189,17 +192,28 @@ manpages_url = "https://manpages.debian.org/{path}"
 
 copybutton_prompt_is_regexp = True
 
-# RegExp to match prompts used in code snippet
-
-# IMPORTANT: we can not use round parenthesis `(` `)` in the regexp
-# due to a possible bug in (or wrong implementation of)
-# sphinx_copybutton extension. See discussion at
-# https://github.com/executablebooks/sphinx-copybutton/issues/96.
-
-copybutton_prompt_text = (
-    r"neteye#\s|sat#\s|cluster#\s|cluster-node.+#\s|"
-    + r"elastic-only#\s|voting-only#\s|#\s|C:\\[^>]*>\s"
+# No copy button on ".. code-block:: none" blocks or blocks with
+# ":class: no-copybutton".
+copybutton_selector = (
+    "div:not(.highlight-none):not(.no-copybutton) > div.highlight > pre"
 )
+
+copybutton_exclude = ".linenos"
+
+# Prompts (see source/command-prompts.csv): an optional name made of letters,
+# digits, "_", "." or "-", optionally followed by a "(...)" qualifier, then "#"
+# and spaces or tabs (e.g. "#", "cluster#", "cluster-node-N(standby)#"), as in
+# NetEyeConsoleLexer; or "C:\...>". Quotes, "=" and other shell syntax are not
+# allowed in the name, so e.g. message='# hello' is copied as is. Note that a
+# line starting with "# " is still treated as a root prompt in every block.
+# Must not contain capturing groups: the copy button uses groups 1 and 2 to
+# separate the prompt and command. See
+# https://github.com/executablebooks/sphinx-copybutton/issues/96.
+NETEYE_PROMPT_REGEX = r"[\w.-]*(?:\([\w.-]*\))?#[ \t]+"
+copybutton_prompt_text = rf"(?:{NETEYE_PROMPT_REGEX}|C:\\[^>]*>\s+)"
+
+# Also copy the lines that continue a prompted command ending with "\".
+copybutton_line_continuation_character = "\\"
 
 #####
 
@@ -787,5 +801,19 @@ def get_toc_data(app, pagename, templatename, context, doctree):
     context["icons"] = json_data
 
 
+class NetEyeConsoleLexer(BashLexer):
+    """Bash, with a leading ``<word>#`` prompt (e.g. ``cluster#``) highlighted.
+
+    The prompt is a ``.gp.gp-NetEye`` token. The copy button removes it with
+    ``copybutton_prompt_text``, which matches the same prompts.
+    """
+
+    name = "NetEye Console"
+    aliases = ("neteye-console",)
+    filenames = mimetypes = ()
+    tokens = {"root": [(rf"^{NETEYE_PROMPT_REGEX}", Generic.Prompt.NetEye), inherit]}  # noqa: RUF012
+
+
 def setup(app):
+    app.add_lexer("neteye-console", NetEyeConsoleLexer)
     app.connect("html-page-context", get_toc_data)
