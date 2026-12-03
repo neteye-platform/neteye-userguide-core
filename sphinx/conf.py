@@ -200,13 +200,17 @@ copybutton_selector = (
 
 copybutton_exclude = ".linenos"
 
-# Prompts (see source/command-prompts.csv): any text without spaces up to the
-# first "#", followed by spaces or tabs (e.g. "#", "cluster#",
-# "cluster-node-N(standby)#"), as in NetEyeConsoleLexer; or "C:\...>".
+# Prompts (see source/command-prompts.csv): an optional name made of letters,
+# digits, "_", "." or "-", optionally followed by a "(...)" qualifier, then "#"
+# and spaces or tabs (e.g. "#", "cluster#", "cluster-node-N(standby)#"), as in
+# NetEyeConsoleLexer; or "C:\...>". Quotes, "=" and other shell syntax are not
+# allowed in the name, so e.g. message='# hello' is copied as is. Note that a
+# line starting with "# " is still treated as a root prompt in every block.
 # Must not contain capturing groups: the copy button uses groups 1 and 2 to
 # separate the prompt and command. See
 # https://github.com/executablebooks/sphinx-copybutton/issues/96.
-copybutton_prompt_text = r"(?:[^\s#]*#[ \t]+|C:\\[^>]*>\s+)"
+NETEYE_PROMPT_REGEX = r"[\w.-]*(?:\([\w.-]*\))?#[ \t]+"
+copybutton_prompt_text = rf"(?:{NETEYE_PROMPT_REGEX}|C:\\[^>]*>\s+)"
 
 # Also copy the lines that continue a prompted command ending with "\".
 copybutton_line_continuation_character = "\\"
@@ -807,7 +811,7 @@ class NetEyeConsoleLexer(BashLexer):
     name = "NetEye Console"
     aliases = ("neteye-console",)
     filenames = mimetypes = ()
-    tokens = {"root": [(r"^[^\s#]*#[ \t]+", Generic.Prompt.NetEye), inherit]}  # noqa: RUF012
+    tokens = {"root": [(rf"^{NETEYE_PROMPT_REGEX}", Generic.Prompt.NetEye), inherit]}  # noqa: RUF012
 
 
 def setup(app):
