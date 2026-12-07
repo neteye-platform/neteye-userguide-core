@@ -4,7 +4,7 @@ set -e
 
 # This script is intended to execute some simple tests checking that UG is reachable as intended
 # Since we are using alpine containers we have only sh and not bash
-# Can be triggered with sh src/t/bash/check_reachability.sh neteye.guide "4.28"
+# Can be triggered with BASE_URL=https://neteye.guide NETEYE_VERSION=4.51 sh src/t/bash/check_reachability.sh
 
 test_url_reachability() {
     TARGET_URL=$1
@@ -26,10 +26,6 @@ for PAGE in ${PAGES}; do
     URL="${BASE_URL}/${NETEYE_VERSION}${PAGE}"
     test_url_reachability "$URL" "200"
 done
-
-# Test that base path redirects properly
-URL="${BASE_URL}/${NETEYE_VERSION}${PAGE}"
-test_url_reachability "$URL" "200"
 
 # If the page does not exists the user will be redirected to a "not found"
 # page instead of getting 404 error
