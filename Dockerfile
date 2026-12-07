@@ -3,10 +3,9 @@
 # to be compliant with OpenShift (and security) best practices
 #
 # You can build and run the container with following command:
-# `docker build -t test_ug --build-arg UG_VERSION_TO_BUILD=4.28 -f Dockerfile --no-cache --progress=plain .`
-# You can avoid call to api.neteye.cloud (e.g. in case of connection issues):
-# adding the parameter `--build-arg VERSIONS_FILE_PATH=versions.json` having `versions.json` in the root of this project
-# If not specified https://api.neteye.cloud/config/v1/versions.json will be downloaded.
+# `docker build -t test_ug --build-arg UG_VERSION_TO_BUILD=4.51 -f Dockerfile --no-cache --progress=plain .`
+# By default https://api.neteye.cloud/config/v1/versions.json is downloaded.
+# To use a local copy instead, put it in the root of this project and add `--build-arg VERSIONS_FILE_PATH=versions.json`.
 #
 # Docker image can be run with
 #  docker run --rm -it --name test -p8080:8080 test_ug

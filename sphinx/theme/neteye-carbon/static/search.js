@@ -7,15 +7,34 @@ function loadScript(url) {
 function highlightQueryWords(text, queryWords) {
     // Sanitize html tags from text and queryWords
     text = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    queryWords = queryWords.map(word => word.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
-
-    queryWords
+    const words = queryWords
+        .map(word => word.replace(/</g, '&lt;').replace(/>/g, '&gt;'))
         .filter(word => word.length >= 3)
-        .forEach(word => {
-            const regex = new RegExp(`(?:\\b|(?<=\\W))(${word})(?:\\b|(?<=\\W))`, 'gi');
-            text = text.replace(regex, '<span class="highlighted">$1</span>');
-        });
-    return text;
+        .sort((a, b) => b.length - a.length);
+    const isWordChar = c => c !== undefined && /\w/.test(c);
+    // A match must not be glued to other word characters, e.g. "icinga2" does not match in "icinga2x"
+    const isMatchAt = (word, start) => {
+        // Take the length before lowercasing: e.g. "İ".toLowerCase() has two code units
+        const end = start + word.length;
+        return text.slice(start, end).toLowerCase() === word.toLowerCase()
+            && !(isWordChar(text[start - 1]) && isWordChar(text[start]))
+            && !(isWordChar(text[end - 1]) && isWordChar(text[end]));
+    };
+
+    // Plain string matching in one pass: no regex built from user input, no match inside added markup
+    let result = '';
+    let i = 0;
+    while (i < text.length) {
+        const word = words.find(w => isMatchAt(w, i));
+        if (word) {
+            result += '<span class="highlighted">' + text.slice(i, i + word.length) + '</span>';
+            i += word.length;
+        } else {
+            result += text[i];
+            i += 1;
+        }
+    }
+    return result;
 }
 
 // Pages (relative to the version root) to exclude from search results
