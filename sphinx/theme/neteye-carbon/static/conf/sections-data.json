@@ -110,6 +110,7 @@
       "abstract": "Collect and process logs to detect anomalies and threats",
       "linked-modules": [
         "core-modules.auditlog",
+        "core-modules.vulnerability-management",
         "feature-modules.elastic-stack"
       ]
     },
@@ -205,6 +206,11 @@
       "icon": "_static/icons/new-structure/module-reporting.svg",
       "name": "Reporting",
       "abstract": "Create host and service availability reports based on the monitoring database"
+    },
+    "vulnerability-management": {
+      "icon": "_static/icons/new-structure/module-vulnerability-management.svg",
+      "name": "Vulnerability Management",
+      "abstract": "Collect the findings of your vulnerability scanners and link them to your assets"
     }
   },
   "feature-modules": {
