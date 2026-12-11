@@ -1,5 +1,7 @@
 https://neteye.guide/current/getting-started/setup/authentication/auth-admin-console.html
+      auth-adumin-console.inc.rst
 https://neteye.guide/current/getting-started/setup/resource-tuning.html
+      logstash-loadbalancing.inc.rst
 https://neteye.guide/current/getting-started/additional-components/components.html
 https://neteye.guide/current/core-modules/itoa/introduction.html
 https://neteye.guide/current/core-modules/tornado/concepts.html

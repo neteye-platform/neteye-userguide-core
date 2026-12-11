@@ -1,3 +1,6 @@
-Correct the English in the currently open file to follow the guidelines in the
-Chicago Manual of Style. Ensure that grammar, punctuation, and spelling are
-accurate, and that the text adheres to standard English conventions.
+Correct the English in the specified file in the following way:
+* Follow the guidelines in the Chicago Manual of Style
+* Ensure that grammar, punctuation, and spelling are accurate
+* Do not make very large changes to the text, just enough to improve clarity and readability
+* Try to keep changes across line breaks to a minimum so a diff will work well
+* Do not change anything inside any type of code block
