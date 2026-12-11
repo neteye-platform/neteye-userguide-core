@@ -1,0 +1,22 @@
+* Have AI-readable guidelines and files with prompts committed somewhere in -core/ or -content/
+  - Changes will be traceable and public
+  - Keeping them in -core/ means they won't be visible on the web page (positive or negative?)
+* Keep the writing style guidelines separate from the Sphinx-specific guidelines
+  - Outsource writing style to one or more existing well-known manuals (e.g. CMoS, AP)
+  - [C] Makes our prompts simpler, may let us use cheaper models
+  - [C-+O] Make example prompts
+* Use cheap models
+  - Or at least know what we lose if we go to a cheaper model
+  - Run some tests with the same pages on different models and prompts
+* Focus our written guideline page on only our distinct circumstances
+  - We could use AI to generate prompts from the page, or the page from prompts
+    - [C] Create a temporary branch for testing prompts
+  - Before final implementation, we test and refine it iteratively on existing pages
+    - [C-O] Should we pick 5-10 pages randomly as a test set?  Or try to pick diverse pages?
+* Practical use cases for the new guidelines
+  - UG Squad cleans up pages to the set standard every sprint, a few at a time
+  - Devs use one of our prompts either:
+    - Before committing, in which case changes will be invisible
+    - As a separate commit, so they can easily see what AI suggested/changed
+      - It would become part of the PR conversation
+* Diagram creation

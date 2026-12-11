@@ -37,7 +37,7 @@ OPTIONS:
   "
 }
 
-ARGS=$(getopt -a -o v:f:dphw --long version-to-build:,feature:,development,container-engine:,container-network:,parallel,ignore-warnings,help -- "$@")
+ARGS=$(getopt -a -o dnhv: -o w --long version-to-build:,feature:,development,container-engine:,container-network:,parallel,ignore-warnings,help -- "$@")
 if [ $# -eq 0 ]; then
     usage
     exit 0
@@ -63,7 +63,7 @@ while :; do
         shift 2
         ;;
     --container-network)
-        CONTAINER_NETWORK_NAME=$2
+        CONTAINER_NETWORK=$2
         shift 2
         ;;
     --parallel | -p)
@@ -159,16 +159,16 @@ else
     "$CONTAINER_ENGINE" build -t test_userguide_build --build-arg UG_VERSION_TO_BUILD="$UG_NETEYE_VERSION" --build-arg FEATURE_TO_BUILD="$FEATURE" --build-arg BUILD_NUMBER=666 -f Dockerfile --no-cache --progress=plain --build-arg IGNORE_WARNINGS="$IGNORE_WARNINGS" .
     handle_error $? "Error building container"
 
-    # The name filter of "network ls" also matches substrings
-    if ! "$CONTAINER_ENGINE" network ls --format '{{.Name}}' | grep -Fxq -- "${CONTAINER_NETWORK_NAME}"; then
+    CONTAINER_NETWORK="$("$CONTAINER_ENGINE" network ls -q -f "name=${CONTAINER_NETWORK_NAME}")"
+    if [ -z "${CONTAINER_NETWORK}" ]; then
         "$CONTAINER_ENGINE" network create "${CONTAINER_NETWORK_NAME}"
     fi
 
-    handle_error $? "Error creating the network '${CONTAINER_NETWORK_NAME}'"
+    handle_error $? "Error creating the network 'userguide'"
 
     "$CONTAINER_ENGINE" rm -f test_userguide_build_container
     handle_error $? "Error removing old container 'test_userguide_build_container'"
 
-    "$CONTAINER_ENGINE" run --name test_userguide_build_container -it -h neteye-guide --network "${CONTAINER_NETWORK_NAME}" --rm -p8080:8080 test_userguide_build
+    "$CONTAINER_ENGINE" run --name test_userguide_build_container -it -h neteye-guide --network userguide --rm -p8080:8080 test_userguide_build
     handle_error $? "Error starting container"
 fi
