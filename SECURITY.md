@@ -27,7 +27,7 @@ Instead, contact the maintainers privately:
 
 ---
 
-## Safe Harbor
+## Safe Harbor TEST
 
 We will **not** pursue legal action for good-faith security research that
 follows the guidelines above and does not:
