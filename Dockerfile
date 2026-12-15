@@ -116,6 +116,7 @@ COPY --from=ug_html_without_archived --chown=nginx:nginx --chmod=644 /usr/share/
 COPY --from=ug_builder --chown=nginx:nginx --chmod=644 $UG_HOME/versions.json  /usr/share/nginx/html/versions.json
 COPY --from=ug_builder --chown=nginx:nginx --chmod=755 $UG_HOME/sphinx/build/html/ /usr/share/nginx/all/$UG_VERSION_TO_BUILD/
 COPY --chown=nginx:nginx --chmod=644 static/img/ /usr/share/nginx/html/static/img/
+COPY --chown=nginx:nginx --chmod=644 sphinx/source/.well-known/ /usr/share/nginx/html/.well-known/
 
 USER 101
 
@@ -137,6 +138,8 @@ RUN chmod 755 /usr/share/nginx/html/archived
 COPY --from=ug_version_archiver --chown=nginx:nginx --chmod=755 /usr/share/nginx/all /usr/share/nginx/all
 # Version-independent static assets (e.g. logos), accessible at /static/img/
 COPY --chown=nginx:nginx --chmod=644 static/img/ /usr/share/nginx/html/static/img/
+# Version-independent .well-known files (e.g. security.txt), accessible only at /.well-known/
+COPY --chown=nginx:nginx --chmod=644 sphinx/source/.well-known/ /usr/share/nginx/html/.well-known/
 
 USER 101
 
