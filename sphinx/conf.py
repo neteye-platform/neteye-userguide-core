@@ -13,7 +13,6 @@
 import json
 import os
 import re
-import shutil
 import time
 import warnings
 from copy import deepcopy
@@ -817,24 +816,6 @@ class NetEyeConsoleLexer(BashLexer):
     tokens = {"root": [(rf"^{NETEYE_PROMPT_REGEX}", Generic.Prompt.NetEye), inherit]}  # noqa: RUF012
 
 
-def copy_well_known_directory(app, exception):
-    if exception is not None or app.builder.format != "html":
-        return
-
-    conf_dir = Path(__file__).parent.resolve()
-    source_well_known_path = conf_dir / source_directory / ".well-known"
-    if not source_well_known_path.is_dir():
-        return
-
-    destination_well_known_path = Path(app.outdir) / ".well-known"
-    shutil.copytree(
-        source_well_known_path,
-        destination_well_known_path,
-        dirs_exist_ok=True,
-    )
-
-
 def setup(app):
     app.add_lexer("neteye-console", NetEyeConsoleLexer)
     app.connect("html-page-context", get_toc_data)
-    app.connect("build-finished", copy_well_known_directory)
