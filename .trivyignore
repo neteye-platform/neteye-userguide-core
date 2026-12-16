@@ -1,1 +1,5 @@
 DS-0001
+# VERSIONS_JSON is a URL by default, so ADD is required.
+DS-0005
+# The images run on OpenShift, which uses its own probes and ignores HEALTHCHECK.
+DS-0026
