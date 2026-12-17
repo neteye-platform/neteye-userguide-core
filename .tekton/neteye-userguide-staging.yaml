@@ -30,7 +30,6 @@ spec:
           resources:
             requests:
               storage: 2Gi
-          storageClassName: ocs-storagecluster-cephfs-sing-rep
         status: {}
   params:
     - name: taskRevision
