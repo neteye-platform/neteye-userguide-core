@@ -161,6 +161,11 @@
       "name": "Director",
       "abstract": "A single place to configure your monitoring environment"
     },
+    "classis": {
+      "icon": "_static/icons/new-structure/module-classis.svg",
+      "name": "Classis",
+      "abstract": "Enrol the monitored hosts and update their agents from NetEye (experimental)"
+    },
     "tornado": {
       "icon": "_static/icons/new-structure/module-tornado.svg",
       "name": "Tornado",
